@@ -40,6 +40,13 @@ resource "github_repository" "this" {
   }
 }
 
+resource "github_repository_dependabot_security_updates" "this" {
+  count = var.repo_config.dependabot_security_updates != null ? 1 : 0
+
+  repository = github_repository.this.name
+  enabled    = var.repo_config.dependabot_security_updates
+}
+
 resource "github_branch" "this" {
   for_each = var.repo_config.branches
 

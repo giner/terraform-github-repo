@@ -17,8 +17,10 @@ variable "repo_config" {
     description    = optional(string)
     default_branch = optional(string, "main")
 
-    visibility           = optional(string)
-    vulnerability_alerts = optional(bool)
+    visibility = optional(string)
+
+    vulnerability_alerts        = optional(bool)
+    dependabot_security_updates = optional(bool)
 
     allow_auto_merge       = optional(bool)
     allow_merge_commit     = optional(bool)
