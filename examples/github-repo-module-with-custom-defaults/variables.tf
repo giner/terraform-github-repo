@@ -54,6 +54,7 @@ variable "repo_config" {
       dismiss_stale_reviews                 = optional(bool, true)
       required_approving_review_count       = optional(number, 1)
       require_code_owner_reviews            = optional(bool, true)
+      pull_request_bypassers                = optional(set(string))
 
       required_status_checks_enabled = optional(bool, true)
       required_status_checks = optional(object({

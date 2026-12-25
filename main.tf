@@ -129,6 +129,7 @@ resource "github_branch_protection" "this" {
       dismiss_stale_reviews           = each.value.dismiss_stale_reviews
       required_approving_review_count = each.value.required_approving_review_count
       require_code_owner_reviews      = each.value.require_code_owner_reviews
+      pull_request_bypassers          = each.value.pull_request_bypassers
     }
   }
 
@@ -140,6 +141,9 @@ resource "github_branch_protection" "this" {
       contexts = each.value.required_status_checks.contexts
     }
   }
+
+  # Only installed apps can be in pull_request_bypassers
+  depends_on = [github_app_installation_repository.this]
 }
 
 resource "github_repository_autolink_reference" "this" {
@@ -155,6 +159,11 @@ resource "github_app_installation_repository" "this" {
 
   installation_id = each.value.installation_id
   repository      = github_repository.this.name
+
+  # Like github_repository_file, otherwise removing an app together with the files is a dependency cycle
+  lifecycle {
+    create_before_destroy = true
+  }
 }
 
 data "github_team" "this" {
