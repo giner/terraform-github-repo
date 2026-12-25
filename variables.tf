@@ -63,6 +63,7 @@ variable "repo_config" {
       files = optional(list(object({
         file    = string
         content = string
+        update  = optional(bool, true)
       })), [])
     })), {})
 

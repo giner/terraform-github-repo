@@ -11,7 +11,7 @@ Requires a personal [token](https://github.com/settings/tokens) with the followi
 
 In addition to standard GitHub features, this module also supports:
 - Managing [branch files](https://github.com/marketplace/actions/pull-request-target-branch-check)
-- Managing any files in the repo, e.g. workflows for GitHub Action
+- Managing any files in the repo, e.g. workflows for GitHub Action, or [only creating them](#files-that-are-only-created)
 
 ## How to run
 
@@ -60,6 +60,19 @@ terraform {
       source = "integrations/github"
     }
   }
+}
+```
+
+## Files that are only created
+
+With `update = false`, a file is written once, when it is added. Later changes of its content are ignored, both in the configuration and in the repo. Files removed from the configuration are still deleted.
+
+Such files are a separate resource, so changing `update` for an existing file needs a `moved` block. Without it, the file is deleted and created again.
+
+```terraform
+moved {
+  from = module.github_repo["super-project"].github_repository_file.file["develop_.github/workflows/build.yml"]
+  to   = module.github_repo["super-project"].github_repository_file.created["develop_.github/workflows/build.yml"]
 }
 ```
 
