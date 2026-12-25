@@ -50,9 +50,10 @@ variable "repo_config" {
       require_conversation_resolution = optional(bool)
 
       required_pull_request_reviews_enabled = optional(bool, false)
-      dismiss_stale_reviews                 = optional(bool)   # TODO: Move under required_pull_request_reviews block
-      required_approving_review_count       = optional(number) # TODO: Move under required_pull_request_reviews block
-      require_code_owner_reviews            = optional(bool)   # TODO: Move under required_pull_request_reviews block
+      dismiss_stale_reviews                 = optional(bool)        # TODO: Move under required_pull_request_reviews block
+      required_approving_review_count       = optional(number)      # TODO: Move under required_pull_request_reviews block
+      require_code_owner_reviews            = optional(bool)        # TODO: Move under required_pull_request_reviews block
+      pull_request_bypassers                = optional(set(string)) # TODO: Move under required_pull_request_reviews block
 
       required_status_checks_enabled = optional(bool, false)
       required_status_checks = optional(object({
